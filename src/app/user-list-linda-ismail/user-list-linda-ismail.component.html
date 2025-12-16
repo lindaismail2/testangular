@@ -1,0 +1,83 @@
+<h2>Users</h2>
+
+<!-- FORM ADD / UPDATE -->
+<form (ngSubmit)="onSubmit()" #f="ngForm" style="margin-bottom: 16px">
+
+  <input
+    type="text"
+    name="name"
+    placeholder="Name"
+    [(ngModel)]="form.name"
+    required
+  />
+
+  <input
+    type="email"
+    name="email"
+    placeholder="Email"
+    [(ngModel)]="form.email"
+    required
+  />
+
+  <select name="role" [(ngModel)]="form.role" required>
+    <option value="" disabled>Select role</option>
+    <option value="admin">admin</option>
+    <option value="user">user</option>
+    <option value="manager">manager</option>
+  </select>
+
+  <select name="status" [(ngModel)]="form.status" required>
+    <option value="" disabled>Select status</option>
+    <option value="active">active</option>
+    <option value="inactive">inactive</option>
+    <option value="blocked">blocked</option>
+  </select>
+
+  <button type="submit" [disabled]="f.invalid || loading">
+    {{ isEdit ? 'Update' : 'Add' }} User
+  </button>
+
+  <button type="button" *ngIf="isEdit" (click)="cancelEdit()" [disabled]="loading">
+    Cancel
+  </button>
+
+</form>
+
+<!-- ERROR -->
+<p *ngIf="error" style="color: red">{{ error }}</p>
+
+<!-- LIST -->
+<table  width="100%" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Created at</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let u of users">
+      <td>{{ u.id }}</td>
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.role }}</td>
+      <td>{{ u.status }}</td>
+      <td>{{ u.created_at ? (u.created_at | date:'yyyy-MM-dd HH:mm') : '-' }}</td>
+      <td>
+        <button type="button" (click)="editUser(u)" [disabled]="loading">Edit</button>
+        <button type="button" (click)="deleteUser(u.id)" [disabled]="loading">Delete</button>
+      </td>
+    </tr>
+
+    <tr *ngIf="!loading && users.length === 0">
+      <td colspan="7" style="text-align:center">No users found</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="loading">Loading...</p>
